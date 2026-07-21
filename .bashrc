@@ -7,6 +7,13 @@
 
 export XDG_CONFIG_HOME="$HOME/.config"
 
+# Go workspace (also set in ~/.config/go/env via `go env -w`, and in ~/.xprofile)
+export GOPATH="$HOME/.local/go"
+case ":$PATH:" in
+    *":$GOPATH/bin:"*) ;;
+    *) export PATH="$PATH:$GOPATH/bin" ;;
+esac
+
 alias ls='ls --color=auto'
 alias grep='grep --color=auto'
 # PS1='[\u@\h \W]\$ '
